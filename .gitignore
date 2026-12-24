@@ -1,0 +1,3 @@
+src/storage/reports/*.csv
+src/storage/reports/*.tmp
+src/storage/reports/*.log
