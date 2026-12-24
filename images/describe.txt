@@ -1,0 +1,42 @@
+POST /api/ai/describe
+{"title":"Встреча перед защитой"}
+HTTP 200
+X-AI-Cache = MISS
+{
+    "title": "Встреча перед защитой",
+    "description": "Описание (mock): запланировано мероприятие «Встреча перед защитой». Уточните время, число участников и нужное оборудование.",
+    "cached": false,
+    "model": "mock-1"
+}
+POST /api/bookings/2/ai/classify
+HTTP 200
+X-AI-Cache = MISS
+{
+    "booking_id": 2,
+    "priority": "medium",
+    "tags": [
+        "семинар",
+        "базам",
+        "данных"
+    ],
+    "reason": "Ключевые слова в названии и описании (mock)",
+    "cached": false,
+    "model": "mock-1"
+}
+POST /api/ai/ask
+{"question":"Что с семинаром?"}
+HTTP 200
+X-AI-Cache = MISS
+{
+    "question": "Что с семинаром?",
+    "answer": "По найденным заявкам (mock): «Семинар по базам данных» [#2].",
+    "sources": [
+        {
+            "id": 2,
+            "title": "Семинар по базам данных",
+            "cited": true
+        }
+    ],
+    "cached": false,
+    "model": "mock-1"
+}

@@ -1,0 +1,28 @@
+
+POST /api/ai/describe
+{"title":"Встреча клуба"}
+HTTP 200
+X-AI-Cache = MISS
+{
+    "title": "Встреча клуба",
+    "description": "Описание (mock): запланировано мероприятие «Встреча клуба». Уточните время, число участников и нужное оборудование.",
+    "cached": false,
+    "model": "mock-1"
+}
+POST /api/ai/describe
+{"title":"Сбор группы"}
+HTTP 200
+X-AI-Cache = MISS
+{
+    "title": "Сбор группы",
+    "description": "Описание (mock): запланировано мероприятие «Сбор группы». Уточните время, число участников и нужное оборудование.",
+    "cached": false,
+    "model": "mock-1"
+}
+POST /api/ai/describe
+{"title":"Семинар по дизайну"}
+HTTP 429
+Retry-After = 33
+{
+    "error": "Слишком много запросов к AI: не больше 2 в минуту"
+}

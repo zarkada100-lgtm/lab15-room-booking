@@ -1,0 +1,18 @@
+POST /api/bookings/2/ai/summary
+HTTP 200
+X-AI-Cache = MISS
+{
+    "booking_id": 2,
+    "summary": "Заявка «Семинар по базам данных». Статус: новая. Помещение: Конференц-зал, с 2027-01-12T10:00 до 2027-01-12T11:00. Проектор и микрофоны",
+    "cached": false,
+    "model": "mock-1"
+}
+POST /api/bookings/2/ai/summary
+HTTP 200
+X-AI-Cache = HIT
+{
+    "booking_id": 2,
+    "summary": "Заявка «Семинар по базам данных». Статус: новая. Помещение: Конференц-зал, с 2027-01-12T10:00 до 2027-01-12T11:00. Проектор и микрофоны",
+    "cached": true,
+    "model": "mock-1"
+}
